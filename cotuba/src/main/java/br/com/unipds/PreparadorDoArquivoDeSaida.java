@@ -1,0 +1,27 @@
+package br.com.unipds;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.stream.Stream;
+
+public class PreparadorDoArquivoDeSaida {
+
+    public void prepara(Path arquivoSaida) {
+        try {
+            if (Files.isDirectory(arquivoSaida)) {
+                try (Stream<Path> conteudo = Files.walk(arquivoSaida)) {
+                    conteudo.sorted(Comparator.reverseOrder())
+                            .map(Path::toFile)
+                            .forEach(File::delete);
+                }
+            } else {
+                Files.deleteIfExists(arquivoSaida);
+            }
+        } catch (IOException ex) {
+            throw new IllegalStateException("Erro ao preparar o arquivo de saída: " + arquivoSaida.toAbsolutePath(), ex);
+        }
+    }
+}
