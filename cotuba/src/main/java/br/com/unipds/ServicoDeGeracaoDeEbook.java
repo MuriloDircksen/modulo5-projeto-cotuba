@@ -35,14 +35,16 @@ public class ServicoDeGeracaoDeEbook {
 
         preparador.prepara(arquivoSaida);
 
-        var propriedades = carregadorDePropriedades.carrega(diretorioMD);
+        var builder = Ebook.builder()
+                .formato(formato)
+                .arquivoSaida(arquivoSaida)
+                .propriedades(carregadorDePropriedades.carrega(diretorioMD));
 
-        var ebook = new Ebook(formato, arquivoSaida, propriedades);
-        for (TextoMarkdown texto : repositorio.buscaTextosDosCapitulos(diretorioMD)) {
-            renderizador.adicionaCapituloAoEbook(texto, ebook);
+        for (CapituloBruto bruto : repositorio.buscaCapitulosBrutos(diretorioMD)) {
+            builder.adicionaCapitulo(renderizador.renderiza(bruto));
         }
 
-        gerador.gera(ebook);
+        gerador.gera(builder.build());
     }
 
     private GeradorEbook geradorPara(FormatoEbook formato) {

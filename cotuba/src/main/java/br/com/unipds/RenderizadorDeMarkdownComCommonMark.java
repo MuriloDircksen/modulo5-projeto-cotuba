@@ -15,13 +15,13 @@ public class RenderizadorDeMarkdownComCommonMark implements RenderizadorDeMarkdo
     private static final TituloDoCapitulo TITULO_PADRAO = new TituloDoCapitulo("Capítulo");
 
     @Override
-    public Capitulo adicionaCapituloAoEbook(TextoMarkdown markdown, Ebook ebook) {
-        Node document = Parser.builder().build().parse(markdown.conteudo());
+    public CapituloRenderizado renderiza(CapituloBruto bruto) {
+        Node document = Parser.builder().build().parse(bruto.markdown());
 
         var renderer = HtmlRenderer.builder().build();
         var conteudo = new ConteudoHtml(renderer.render(document));
 
-        return ebook.adicionaCapitulo(extraiTitulo(document), conteudo);
+        return new CapituloRenderizado(extraiTitulo(document), conteudo);
     }
 
     private TituloDoCapitulo extraiTitulo(Node document) {

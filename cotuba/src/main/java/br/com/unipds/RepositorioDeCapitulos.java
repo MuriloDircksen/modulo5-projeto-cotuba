@@ -5,5 +5,5 @@ import java.util.List;
 
 public interface RepositorioDeCapitulos {
 
-    List<TextoMarkdown> buscaTextosDosCapitulos(Path diretorioMD);
+    List<CapituloBruto> buscaCapitulosBrutos(Path diretorioMD);
 }

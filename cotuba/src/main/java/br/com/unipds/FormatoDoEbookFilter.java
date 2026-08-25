@@ -6,7 +6,7 @@ public class FormatoDoEbookFilter extends AnnotationLiteral<FormatoDoEbook> impl
 
     private final FormatoEbook formato;
 
-    private FormatoDoEbookFilter(FormatoEbook formato) {
+    public FormatoDoEbookFilter(FormatoEbook formato) {
         this.formato = formato;
     }
 

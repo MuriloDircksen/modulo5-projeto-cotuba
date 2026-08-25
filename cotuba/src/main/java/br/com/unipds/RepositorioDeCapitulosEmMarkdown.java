@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 public class RepositorioDeCapitulosEmMarkdown implements RepositorioDeCapitulos {
 
     @Override
-    public List<TextoMarkdown> buscaTextosDosCapitulos(Path diretorioMD) {
+    public List<CapituloBruto> buscaCapitulosBrutos(Path diretorioMD) {
         List<Path> arquivosMD = listaArquivosMD(diretorioMD);
 
         if (arquivosMD.isEmpty()) {
@@ -39,9 +39,9 @@ public class RepositorioDeCapitulosEmMarkdown implements RepositorioDeCapitulos 
         }
     }
 
-    private TextoMarkdown leConteudo(Path arquivoMD) {
+    private CapituloBruto leConteudo(Path arquivoMD) {
         try {
-            return new TextoMarkdown(Files.readString(arquivoMD));
+            return new CapituloBruto(arquivoMD, Files.readString(arquivoMD));
         } catch (IOException ex) {
             throw new IllegalStateException("Erro ao ler o arquivo " + arquivoMD, ex);
         }
