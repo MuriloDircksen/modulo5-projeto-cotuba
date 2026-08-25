@@ -24,15 +24,12 @@ public class GeradorEPUB implements GeradorEbook {
             epub.getMetadata().addTitle("Livro");
             epub.getMetadata().addAuthor(new Author("Autor"));
 
-            boolean ehPrimeiroCapitulo = true;
-
             for (Capitulo capitulo : ebook.capitulos()) {
                 var recurso = new Resource(xhtmlDo(capitulo).getBytes(StandardCharsets.UTF_8), MediatypeService.XHTML);
-                epub.addSection(capitulo.titulo(), recurso);
+                epub.addSection(capitulo.titulo().texto(), recurso);
 
-                if (ehPrimeiroCapitulo) {
+                if (ebook.ehPrimeiro(capitulo)) {
                     epub.getGuide().addReference(new GuideReference(recurso, "text", "Start Reading"));
-                    ehPrimeiroCapitulo = false;
                 }
             }
 
@@ -55,6 +52,6 @@ public class GeradorEPUB implements GeradorEbook {
                    %s
                  </body>
                </html>
-               """.formatted(capitulo.titulo(), capitulo.html());
+               """.formatted(capitulo.titulo().texto(), capitulo.conteudo().html());
     }
 }

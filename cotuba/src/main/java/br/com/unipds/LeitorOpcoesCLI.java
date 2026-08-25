@@ -16,7 +16,7 @@ import java.nio.file.Paths;
 public class LeitorOpcoesCLI {
 
     private Path diretorioMD;
-    private String formato;
+    private FormatoEbook formato;
     private Path arquivoSaida;
     private boolean modoVerboso = false;
 
@@ -24,7 +24,7 @@ public class LeitorOpcoesCLI {
         return diretorioMD;
     }
 
-    public String getFormato() {
+    public FormatoEbook getFormato() {
         return formato;
     }
 
@@ -84,16 +84,16 @@ public class LeitorOpcoesCLI {
             String nomeDoFormatoDoEbook = cmd.getOptionValue("format");
 
             if (nomeDoFormatoDoEbook != null) {
-                formato = nomeDoFormatoDoEbook.toLowerCase();
+                formato = FormatoEbook.formatoPeloNome(nomeDoFormatoDoEbook);
             } else {
-                formato = "pdf";
+                formato = FormatoEbook.PDF;
             }
 
             String nomeDoArquivoDeSaidaDoEbook = cmd.getOptionValue("output");
             if (nomeDoArquivoDeSaidaDoEbook != null) {
                 arquivoSaida = Paths.get(nomeDoArquivoDeSaidaDoEbook);
             } else {
-                arquivoSaida = Paths.get("book." + formato.toLowerCase());
+                arquivoSaida = Paths.get("book." + formato.extensao());
             }
             modoVerboso = cmd.hasOption("verbose");
         } catch (Exception e) {

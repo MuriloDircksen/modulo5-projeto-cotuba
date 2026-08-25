@@ -22,7 +22,7 @@ public class Main {
 
             Path arquivoSaida = opcoes.getArquivoSaida();
 
-            new Cotuba().executa(opcoes.getDiretorioMD(), opcoes.getFormato(), arquivoSaida);
+            new ServicoDeGeracaoDeEbook().executa(opcoes.getDiretorioMD(), opcoes.getFormato(), arquivoSaida);
 
             System.out.println("Arquivo gerado com sucesso: " + arquivoSaida);
             return 0;

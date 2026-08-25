@@ -29,12 +29,9 @@ public class GeradorPDF implements GeradorEbook {
             pdf.getDocumentInfo().setTitle("Livro");
             pdf.getDocumentInfo().setAuthor("Autor");
 
-            List<Capitulo> capitulos = ebook.capitulos();
+            for (Capitulo capitulo : ebook.capitulos()) {
 
-            for (int i = 0; i < capitulos.size(); i++) {
-                Capitulo capitulo = capitulos.get(i);
-
-                List<IElement> elementos = HtmlConverter.convertToElements(capitulo.html());
+                List<IElement> elementos = HtmlConverter.convertToElements(capitulo.conteudo().html());
 
                 if (pdf.getNumberOfPages() == 0) {
                     pdf.addNewPage();
@@ -45,15 +42,14 @@ public class GeradorPDF implements GeradorEbook {
                     sumario = pdf.getOutlines(false);
                 }
 
-                PdfOutline entradaDoCapitulo = sumario.addOutline(capitulo.titulo());
+                PdfOutline entradaDoCapitulo = sumario.addOutline(capitulo.titulo().texto());
                 entradaDoCapitulo.addDestination(PdfExplicitDestination.createFit(pdf.getLastPage()));
 
                 for (IElement elemento : elementos) {
                     pdfDocument.add((IBlockElement) elemento);
                 }
 
-                boolean ehUltimoCapitulo = i == capitulos.size() - 1;
-                if (!ehUltimoCapitulo) {
+                if (!ebook.ehUltimo(capitulo)) {
                     pdfDocument.add(new AreaBreak(AreaBreakType.NEXT_PAGE));
                 }
             }
