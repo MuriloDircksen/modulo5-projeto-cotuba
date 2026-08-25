@@ -10,11 +10,21 @@ public class Ebook {
 
     private final FormatoEbook formato;
     private final Path arquivoSaida;
+    private final PropriedadesDoEbook propriedades;
     private final List<Capitulo> capitulos = new ArrayList<>();
 
-    public Ebook(FormatoEbook formato, Path arquivoSaida) {
+    public Ebook(FormatoEbook formato, Path arquivoSaida, PropriedadesDoEbook propriedades) {
         this.formato = Objects.requireNonNull(formato, "O formato do ebook é obrigatório.");
         this.arquivoSaida = Objects.requireNonNull(arquivoSaida, "O arquivo de saída do ebook é obrigatório.");
+        this.propriedades = Objects.requireNonNull(propriedades, "As propriedades do ebook são obrigatórias.");
+    }
+
+    public TituloDoLivro titulo() {
+        return propriedades.titulo();
+    }
+
+    public Autor autor() {
+        return propriedades.autor();
     }
 
     public Capitulo adicionaCapitulo(TituloDoCapitulo titulo, ConteudoHtml conteudo) {

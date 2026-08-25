@@ -1,6 +1,11 @@
 package br.com.unipds;
 
+import jakarta.enterprise.inject.se.SeContainer;
+import jakarta.enterprise.inject.se.SeContainerInitializer;
+
 import java.nio.file.Path;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Main {
 
@@ -15,14 +20,18 @@ public class Main {
 
         boolean modoVerboso = false;
 
-        try {
-            var opcoes = new LeitorOpcoesCLI();
+        silenciaLogsDeBootstrapDoCDI();
+
+        try (SeContainer container = SeContainerInitializer.newInstance().initialize()) {
+
+            var opcoes = container.select(LeitorOpcoesCLI.class).get();
             opcoes.read(args);
             modoVerboso = opcoes.isModoVerboso();
 
             Path arquivoSaida = opcoes.getArquivoSaida();
 
-            new ServicoDeGeracaoDeEbook().executa(opcoes.getDiretorioMD(), opcoes.getFormato(), arquivoSaida);
+            var servico = container.select(ServicoDeGeracaoDeEbook.class).get();
+            servico.executa(opcoes.getDiretorioMD(), opcoes.getFormato(), arquivoSaida);
 
             System.out.println("Arquivo gerado com sucesso: " + arquivoSaida);
             return 0;
@@ -35,6 +44,10 @@ public class Main {
             }
             return 1;
         }
+    }
+
+    private void silenciaLogsDeBootstrapDoCDI() {
+        Logger.getLogger("org.jboss.weld").setLevel(Level.WARNING);
     }
 
 }

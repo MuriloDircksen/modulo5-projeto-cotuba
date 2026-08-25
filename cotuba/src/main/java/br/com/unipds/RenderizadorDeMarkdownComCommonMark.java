@@ -1,5 +1,7 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import org.commonmark.node.AbstractVisitor;
 import org.commonmark.node.Heading;
 import org.commonmark.node.Node;
@@ -7,10 +9,12 @@ import org.commonmark.node.Text;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
 
-public class ServicoDeRenderizacaoDeMarkdown {
+@ApplicationScoped
+public class RenderizadorDeMarkdownComCommonMark implements RenderizadorDeMarkdown {
 
     private static final TituloDoCapitulo TITULO_PADRAO = new TituloDoCapitulo("Capítulo");
 
+    @Override
     public Capitulo adicionaCapituloAoEbook(TextoMarkdown markdown, Ebook ebook) {
         Node document = Parser.builder().build().parse(markdown.conteudo());
 

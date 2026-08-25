@@ -1,5 +1,7 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -7,8 +9,10 @@ import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.stream.Stream;
 
-public class PreparadorDoArquivoDeSaida {
+@ApplicationScoped
+public class PreparadorDeSaidaEmDisco implements PreparadorDeSaida {
 
+    @Override
     public void prepara(Path arquivoSaida) {
         try {
             if (Files.isDirectory(arquivoSaida)) {

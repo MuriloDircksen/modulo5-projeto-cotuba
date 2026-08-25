@@ -1,5 +1,7 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import java.io.IOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -8,17 +10,12 @@ import java.nio.file.PathMatcher;
 import java.util.List;
 import java.util.stream.Stream;
 
+@ApplicationScoped
 public class RepositorioDeCapitulosEmMarkdown implements RepositorioDeCapitulos {
 
-    private final Path diretorioMD;
-
-    public RepositorioDeCapitulosEmMarkdown(Path diretorioMD) {
-        this.diretorioMD = diretorioMD;
-    }
-
     @Override
-    public List<TextoMarkdown> buscaTextosDosCapitulos() {
-        List<Path> arquivosMD = listaArquivosMD();
+    public List<TextoMarkdown> buscaTextosDosCapitulos(Path diretorioMD) {
+        List<Path> arquivosMD = listaArquivosMD(diretorioMD);
 
         if (arquivosMD.isEmpty()) {
             throw new IllegalStateException("Não foram encontrados capítulos (arquivos .md) no diretório: " + diretorioMD.toAbsolutePath());
@@ -29,7 +26,7 @@ public class RepositorioDeCapitulosEmMarkdown implements RepositorioDeCapitulos 
                 .toList();
     }
 
-    private List<Path> listaArquivosMD() {
+    private List<Path> listaArquivosMD(Path diretorioMD) {
         PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:**/*.md");
 
         try (Stream<Path> streamMDs = Files.list(diretorioMD)) {

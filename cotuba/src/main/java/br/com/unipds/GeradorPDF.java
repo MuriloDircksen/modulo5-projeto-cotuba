@@ -1,5 +1,8 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Named;
+
 import com.itextpdf.html2pdf.HtmlConverter;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfOutline;
@@ -15,6 +18,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+@Named("pdf")
+@ApplicationScoped
 public class GeradorPDF implements GeradorEbook {
 
     @Override
@@ -25,9 +30,8 @@ public class GeradorPDF implements GeradorEbook {
              var pdf = new PdfDocument(writer);
              var pdfDocument = new Document(pdf)) {
 
-            //TODO: definir título e autor para o livro
-            pdf.getDocumentInfo().setTitle("Livro");
-            pdf.getDocumentInfo().setAuthor("Autor");
+            pdf.getDocumentInfo().setTitle(ebook.titulo().texto());
+            pdf.getDocumentInfo().setAuthor(ebook.autor().nome());
 
             for (Capitulo capitulo : ebook.capitulos()) {
 

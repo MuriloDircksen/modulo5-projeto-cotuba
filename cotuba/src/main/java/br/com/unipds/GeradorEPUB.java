@@ -1,5 +1,8 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Named;
+
 import nl.siegmann.epublib.domain.Author;
 import nl.siegmann.epublib.domain.Book;
 import nl.siegmann.epublib.domain.GuideReference;
@@ -11,6 +14,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+@Named("epub")
+@ApplicationScoped
 public class GeradorEPUB implements GeradorEbook {
 
     @Override
@@ -20,9 +25,8 @@ public class GeradorEPUB implements GeradorEbook {
         try {
             var epub = new Book();
 
-            //TODO: definir título e autor para o livro
-            epub.getMetadata().addTitle("Livro");
-            epub.getMetadata().addAuthor(new Author("Autor"));
+            epub.getMetadata().addTitle(ebook.titulo().texto());
+            epub.getMetadata().addAuthor(new Author(ebook.autor().nome()));
 
             for (Capitulo capitulo : ebook.capitulos()) {
                 var recurso = new Resource(xhtmlDo(capitulo).getBytes(StandardCharsets.UTF_8), MediatypeService.XHTML);
