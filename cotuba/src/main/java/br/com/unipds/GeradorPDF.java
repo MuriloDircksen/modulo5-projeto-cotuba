@@ -1,7 +1,6 @@
 package br.com.unipds;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Named;
 
 import com.itextpdf.html2pdf.HtmlConverter;
 import com.itextpdf.kernel.pdf.PdfDocument;
@@ -18,7 +17,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-@Named("pdf")
+@FormatoDoEbook(FormatoEbook.PDF)
 @ApplicationScoped
 public class GeradorPDF implements GeradorEbook {
 

@@ -1,8 +1,10 @@
 package br.com.unipds;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Any;
+import jakarta.enterprise.inject.Instance;
+import jakarta.enterprise.inject.UnsatisfiedResolutionException;
 import jakarta.inject.Inject;
-import jakarta.inject.Named;
 
 import java.nio.file.Path;
 
@@ -13,22 +15,19 @@ public class ServicoDeGeracaoDeEbook {
     private final RenderizadorDeMarkdown renderizador;
     private final PreparadorDeSaida preparador;
     private final CarregadorDePropriedades carregadorDePropriedades;
-    private final GeradorEbook geradorPDF;
-    private final GeradorEbook geradorEPUB;
+    private final Instance<GeradorEbook> geradores;
 
     @Inject
     public ServicoDeGeracaoDeEbook(RepositorioDeCapitulos repositorio,
                                    RenderizadorDeMarkdown renderizador,
                                    PreparadorDeSaida preparador,
                                    CarregadorDePropriedades carregadorDePropriedades,
-                                   @Named("pdf") GeradorEbook geradorPDF,
-                                   @Named("epub") GeradorEbook geradorEPUB) {
+                                   @Any Instance<GeradorEbook> geradores) {
         this.repositorio = repositorio;
         this.renderizador = renderizador;
         this.preparador = preparador;
         this.carregadorDePropriedades = carregadorDePropriedades;
-        this.geradorPDF = geradorPDF;
-        this.geradorEPUB = geradorEPUB;
+        this.geradores = geradores;
     }
 
     public void executa(Path diretorioMD, FormatoEbook formato, Path arquivoSaida) {
@@ -47,9 +46,10 @@ public class ServicoDeGeracaoDeEbook {
     }
 
     private GeradorEbook geradorPara(FormatoEbook formato) {
-        return switch (formato) {
-            case PDF -> geradorPDF;
-            case EPUB -> geradorEPUB;
-        };
+        try {
+            return geradores.select(new FormatoDoEbookFilter(formato)).get();
+        } catch (UnsatisfiedResolutionException ex) {
+            throw new IllegalArgumentException("Não há gerador de ebook para o formato: " + formato, ex);
+        }
     }
 }

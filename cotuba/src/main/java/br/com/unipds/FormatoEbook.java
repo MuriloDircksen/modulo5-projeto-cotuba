@@ -3,7 +3,8 @@ package br.com.unipds;
 public enum FormatoEbook {
 
     PDF("pdf"),
-    EPUB("epub");
+    EPUB("epub"),
+    HTML("html");
 
     private final String nome;
 
