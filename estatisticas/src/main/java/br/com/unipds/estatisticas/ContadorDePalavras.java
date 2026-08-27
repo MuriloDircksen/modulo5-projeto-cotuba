@@ -1,15 +1,21 @@
 package br.com.unipds.estatisticas;
 
+import java.util.Iterator;
+import java.util.Map;
 import java.util.TreeMap;
 
-public class ContadorDePalavras extends TreeMap<String, Integer> {
+public class ContadorDePalavras implements Iterable<ContagemDePalavra> {
+
+    private final Map<String, Integer> contagemPorPalavra = new TreeMap<>();
 
     public void adicionarPalavra(String palavra) {
-        Integer contagem = get(palavra);
-        if (contagem == null) {
-            put(palavra, 1);
-        } else {
-            put(palavra, contagem + 1);
-        }
+        contagemPorPalavra.merge(palavra, 1, Integer::sum);
+    }
+
+    @Override
+    public Iterator<ContagemDePalavra> iterator() {
+        return contagemPorPalavra.entrySet().stream()
+                .map(entrada -> new ContagemDePalavra(entrada.getKey(), entrada.getValue()))
+                .iterator();
     }
 }

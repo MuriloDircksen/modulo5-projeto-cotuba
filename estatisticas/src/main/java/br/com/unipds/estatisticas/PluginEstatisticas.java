@@ -6,8 +6,8 @@ import br.com.unipds.cotuba.plugin.Plugin;
 
 import org.jsoup.Jsoup;
 
+import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Map;
 
 public class PluginEstatisticas implements Plugin {
 
@@ -58,11 +58,16 @@ public class PluginEstatisticas implements Plugin {
 
         System.out.println();
         System.out.println("Palavras mais frequentes (com " + TAMANHO_MINIMO_DA_PALAVRA + "+ letras):");
-        contador.entrySet().stream()
-                .sorted(Comparator.<Map.Entry<String, Integer>>comparingInt(Map.Entry::getValue).reversed()
-                        .thenComparing(Map.Entry::getKey))
+        var ranking = new ArrayList<ContagemDePalavra>();
+        for (ContagemDePalavra contagem : contador) {
+            ranking.add(contagem);
+        }
+        ranking.sort(Comparator.comparingInt(ContagemDePalavra::ocorrencias).reversed()
+                .thenComparing(ContagemDePalavra::palavra));
+
+        ranking.stream()
                 .limit(PALAVRAS_NO_RANKING)
-                .forEach(entrada -> System.out.printf("  %-20s %d%n", entrada.getKey(), entrada.getValue()));
+                .forEach(contagem -> System.out.printf("  %-20s %d%n", contagem.palavra(), contagem.ocorrencias()));
         System.out.println("-----------------------------");
     }
 }
