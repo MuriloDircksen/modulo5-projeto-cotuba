@@ -75,3 +75,20 @@ Você pode usar a flag `-o` para definir o nome exato e o caminho do arquivo ger
 ```bash
 java -jar target/cotuba-1.0-SNAPSHOT.jar -d ../apostila-design -o apostila-design.pdf
 ```
+
+### Acentuação no console (Windows)
+
+Se o console não estiver em UTF-8, todo texto acentuado que o Cotuba imprime sai quebrado —
+`Estat�sticas`, `n�o`, `diret�rio`. Isso vale para as mensagens de erro, para o modo verboso e
+para a saída de qualquer plugin: não é problema de nenhum deles em particular, e sim da
+codificação do terminal.
+
+Para resolver, rode a JVM com a saída padrão em UTF-8. São duas flags, uma para cada canal —
+`stdout.encoding` cobre o `System.out` e `stderr.encoding` cobre as mensagens de erro:
+
+```bash
+java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -jar target/cotuba-1.0-SNAPSHOT.jar -d ../apostila-design -v
+```
+
+Os arquivos gerados (PDF, EPUB e HTML) são sempre gravados em UTF-8 e nunca são afetados por
+isso: o problema é só de exibição no terminal.

@@ -21,6 +21,7 @@ class ArchitectureTest {
     private static final String CASO_DE_USO = "br.com.unipds.cotuba.application";
     private static final String PORTS_IN = "br.com.unipds.cotuba.ports.in..";
     private static final String PORTS_OUT = "br.com.unipds.cotuba.ports.out..";
+    private static final String PLUGIN = "br.com.unipds.cotuba.plugin..";
     private static final String CLI = "br.com.unipds.cotuba.cli..";
     private static final String ADAPTERS_OUT = "br.com.unipds.cotuba.adapters.out..";
 
@@ -29,11 +30,11 @@ class ArchitectureTest {
 
     @ArchTest
     static final ArchRule layering = JMoleculesArchitectureRules.ensureLayering()
-            .ignoreDependency(resideInAPackage(ADAPTERS_OUT), resideInAnyPackage(DOMAIN, PORTS_OUT, DTO));
+            .ignoreDependency(resideInAPackage(ADAPTERS_OUT), resideInAnyPackage(DOMAIN, PORTS_OUT, PLUGIN, DTO));
 
     @ArchTest
     static final ArchRule oHexagonoNaoConheceOsAdaptadores = noClasses()
-            .that().resideInAnyPackage(DOMAIN, APPLICATION, PORTS_IN, PORTS_OUT, DTO)
+            .that().resideInAnyPackage(DOMAIN, APPLICATION, PORTS_IN, PORTS_OUT, PLUGIN, DTO)
             .should().dependOnClassesThat().resideInAnyPackage(CLI, ADAPTERS_OUT);
 
     @ArchTest
@@ -49,7 +50,7 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule oDominioNaoConheceAsPortas = noClasses()
             .that().resideInAPackage(DOMAIN)
-            .should().dependOnClassesThat().resideInAnyPackage(APPLICATION, PORTS_IN, PORTS_OUT, DTO);
+            .should().dependOnClassesThat().resideInAnyPackage(APPLICATION, PORTS_IN, PORTS_OUT, PLUGIN, DTO);
 
     @ArchTest
     static final ArchRule noCycles =

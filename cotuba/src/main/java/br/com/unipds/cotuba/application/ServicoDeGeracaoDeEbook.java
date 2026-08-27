@@ -5,6 +5,7 @@ import br.com.unipds.cotuba.domain.FormatoEbook;
 import br.com.unipds.cotuba.dto.CapituloBruto;
 import br.com.unipds.cotuba.dto.CapituloRenderizado;
 import br.com.unipds.cotuba.dto.ComandoDeGeracaoDeEbook;
+import br.com.unipds.cotuba.plugin.Plugin;
 import br.com.unipds.cotuba.ports.in.GerarEbook;
 import br.com.unipds.cotuba.ports.out.CarregadorDePropriedades;
 import br.com.unipds.cotuba.ports.out.GeradorEbook;
@@ -20,6 +21,8 @@ import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.UnsatisfiedResolutionException;
 import jakarta.inject.Inject;
+
+import java.util.ServiceLoader;
 
 @Service
 @ApplicationScoped
@@ -60,7 +63,12 @@ public class ServicoDeGeracaoDeEbook implements GerarEbook {
             builder.adicionaCapitulo(renderizado.titulo(), renderizado.conteudo());
         }
 
-        gerador.gera(builder.build());
+        Ebook ebook = builder.build();
+        gerador.gera(ebook);
+
+        for (Plugin plugin : ServiceLoader.load(Plugin.class)) {
+            plugin.aposGeracao(ebook);
+        }
     }
 
     private GeradorEbook geradorPara(FormatoEbook formato) {

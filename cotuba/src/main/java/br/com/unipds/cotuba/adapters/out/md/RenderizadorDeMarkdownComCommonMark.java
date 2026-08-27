@@ -4,6 +4,7 @@ import br.com.unipds.cotuba.domain.ConteudoHtml;
 import br.com.unipds.cotuba.domain.TituloDoCapitulo;
 import br.com.unipds.cotuba.dto.CapituloBruto;
 import br.com.unipds.cotuba.dto.CapituloRenderizado;
+import br.com.unipds.cotuba.plugin.Plugin;
 import br.com.unipds.cotuba.ports.out.RenderizadorDeMarkdown;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -15,6 +16,8 @@ import org.commonmark.node.Text;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
 
+import java.util.ServiceLoader;
+
 @ApplicationScoped
 public class RenderizadorDeMarkdownComCommonMark implements RenderizadorDeMarkdown {
 
@@ -25,9 +28,16 @@ public class RenderizadorDeMarkdownComCommonMark implements RenderizadorDeMarkdo
         Node document = Parser.builder().build().parse(bruto.markdown());
 
         var renderer = HtmlRenderer.builder().build();
-        var conteudo = new ConteudoHtml(renderer.render(document));
+        var conteudo = new ConteudoHtml(aplicaPlugins(renderer.render(document)));
 
         return new CapituloRenderizado(extraiTitulo(document), conteudo);
+    }
+
+    private String aplicaPlugins(String html) {
+        for (Plugin plugin : ServiceLoader.load(Plugin.class)) {
+            html = plugin.aposRenderizacao(html);
+        }
+        return html;
     }
 
     private TituloDoCapitulo extraiTitulo(Node document) {
