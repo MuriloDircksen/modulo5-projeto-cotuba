@@ -5,7 +5,7 @@ import br.com.unipds.cotuba.domain.FormatoEbook;
 import br.com.unipds.cotuba.dto.CapituloBruto;
 import br.com.unipds.cotuba.dto.CapituloRenderizado;
 import br.com.unipds.cotuba.dto.ComandoDeGeracaoDeEbook;
-import br.com.unipds.cotuba.plugin.Plugin;
+import br.com.unipds.cotuba.plugin.AoFinalizarGeracao;
 import br.com.unipds.cotuba.ports.in.GerarEbook;
 import br.com.unipds.cotuba.ports.out.CarregadorDePropriedades;
 import br.com.unipds.cotuba.ports.out.GeradorEbook;
@@ -66,7 +66,7 @@ public class ServicoDeGeracaoDeEbook implements GerarEbook {
         Ebook ebook = builder.build();
         gerador.gera(ebook);
 
-        for (Plugin plugin : ServiceLoader.load(Plugin.class)) {
+        for (AoFinalizarGeracao plugin : ServiceLoader.load(AoFinalizarGeracao.class)) {
             plugin.aposGeracao(ebook);
         }
     }

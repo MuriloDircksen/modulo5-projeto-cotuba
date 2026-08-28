@@ -4,7 +4,7 @@ import br.com.unipds.cotuba.domain.ConteudoHtml;
 import br.com.unipds.cotuba.domain.TituloDoCapitulo;
 import br.com.unipds.cotuba.dto.CapituloBruto;
 import br.com.unipds.cotuba.dto.CapituloRenderizado;
-import br.com.unipds.cotuba.plugin.Plugin;
+import br.com.unipds.cotuba.plugin.AoRenderizarHtml;
 import br.com.unipds.cotuba.ports.out.RenderizadorDeMarkdown;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -34,7 +34,7 @@ public class RenderizadorDeMarkdownComCommonMark implements RenderizadorDeMarkdo
     }
 
     private String aplicaPlugins(String html) {
-        for (Plugin plugin : ServiceLoader.load(Plugin.class)) {
+        for (AoRenderizarHtml plugin : ServiceLoader.load(AoRenderizarHtml.class)) {
             html = plugin.aposRenderizacao(html);
         }
         return html;

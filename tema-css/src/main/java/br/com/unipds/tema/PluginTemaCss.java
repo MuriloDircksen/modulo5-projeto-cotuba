@@ -1,9 +1,8 @@
 package br.com.unipds.tema;
 
-import br.com.unipds.cotuba.domain.Ebook;
-import br.com.unipds.cotuba.plugin.Plugin;
+import br.com.unipds.cotuba.plugin.AoRenderizarHtml;
 
-public class PluginTemaCss implements Plugin {
+public class PluginTemaCss implements AoRenderizarHtml {
 
     private static final String TEMA = """
                                        <style>
@@ -17,9 +16,5 @@ public class PluginTemaCss implements Plugin {
     @Override
     public String aposRenderizacao(String html) {
         return TEMA + html;
-    }
-
-    @Override
-    public void aposGeracao(Ebook ebook) {
     }
 }

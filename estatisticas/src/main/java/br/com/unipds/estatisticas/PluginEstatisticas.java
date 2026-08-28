@@ -2,24 +2,19 @@ package br.com.unipds.estatisticas;
 
 import br.com.unipds.cotuba.domain.Capitulo;
 import br.com.unipds.cotuba.domain.Ebook;
-import br.com.unipds.cotuba.plugin.Plugin;
+import br.com.unipds.cotuba.plugin.AoFinalizarGeracao;
 
 import org.jsoup.Jsoup;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 
-public class PluginEstatisticas implements Plugin {
+public class PluginEstatisticas implements AoFinalizarGeracao {
 
     private static final int PALAVRAS_NO_RANKING = 10;
     private static final int TAMANHO_MINIMO_DA_PALAVRA = 4;
 
     private static final String SEPARADOR = "[^\\p{L}\\p{N}]+";
-
-    @Override
-    public String aposRenderizacao(String html) {
-        return html;
-    }
 
     @Override
     public void aposGeracao(Ebook ebook) {
