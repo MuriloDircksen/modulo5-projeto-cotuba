@@ -1,0 +1,18 @@
+Pasta de plugins do Cotuba
+==========================
+
+Largue aqui o jar de cada plugin que quiser ativar, junto com os jars das
+dependências dele. Não é preciso editar nenhum arquivo de configuração: o
+cotuba.args usa --add-modules ALL-MODULE-PATH, então todo jar desta pasta
+entra como módulo raiz e o ServiceLoader encontra o que ele registrar com
+"provides" no seu module-info.
+
+Os dois plugins que acompanham o projeto:
+
+    estatisticas/target/estatisticas-1.0-SNAPSHOT.jar
+    estatisticas/target/modules/jsoup-1.21.2.jar       (dependência do anterior)
+    tema-css/target/tema-css-1.0-SNAPSHOT.jar
+
+Um plugin só é carregado nesta distribuição, que roda no module-path. No fat
+jar ele não funciona: a diretiva "provides" só existe para a JVM quando o jar
+é carregado como módulo, e no fat jar tudo vira classpath.

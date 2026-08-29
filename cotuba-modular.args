@@ -1,0 +1,32 @@
+# Argumentos para rodar o Cotuba no module-path (java @cotuba-modular.args ...).
+# Os caminhos são relativos à raiz do repositório, depois de um "mvn package".
+
+# Os jars modularizáveis: os módulos do Cotuba, o executável e os plugins.
+--module-path cotuba/cotuba-cli/target/modules;cotuba/cotuba-cli/target/cotuba-cli-1.0-SNAPSHOT.jar;plugins
+
+# O Weld e o que ele arrasta não são modularizáveis: o kxml2 e o xmlpull nem chegam
+# a ter um nome de automatic module válido. Ficam no módulo sem nome, no classpath.
+-classpath cotuba/cotuba-cli/target/classpath/*
+
+# Todo jar do module-path entra como módulo raiz. Ninguém faz requires de um
+# plugin — é esse o ponto de um plugin —, então sem isso a JVM não o resolveria.
+# Também cobre o jakarta.cdi.el, que quem precisa é o Weld, lá do classpath.
+--add-modules ALL-MODULE-PATH
+
+# O Weld gera proxies dentro dos nossos pacotes. Essas classes precisam enxergar
+# as classes do Weld, que estão no classpath — daí cada módulo ler o módulo sem nome.
+--add-reads cotuba.domain=ALL-UNNAMED
+--add-reads cotuba.plugin=ALL-UNNAMED
+--add-reads cotuba.application=ALL-UNNAMED
+--add-reads cotuba.md=ALL-UNNAMED
+--add-reads cotuba.config=ALL-UNNAMED
+--add-reads cotuba.pdf=ALL-UNNAMED
+--add-reads cotuba.epub=ALL-UNNAMED
+--add-reads cotuba.html=ALL-UNNAMED
+--add-reads cotuba.cli=ALL-UNNAMED
+
+# Acentuação correta no console.
+-Dstdout.encoding=UTF-8
+-Dstderr.encoding=UTF-8
+
+--module cotuba.cli/br.com.unipds.cotuba.cli.Main

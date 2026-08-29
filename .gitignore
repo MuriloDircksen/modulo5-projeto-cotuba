@@ -37,3 +37,5 @@ build/
 
 *.pdf
 *.epub
+### Layout de execução modular (jars copiados no build)
+/plugins/

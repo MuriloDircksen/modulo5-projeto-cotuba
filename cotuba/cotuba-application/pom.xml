@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>br.com.unipds</groupId>
+        <artifactId>cotuba-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>cotuba-application</artifactId>
+
+    <name>Cotuba :: Application</name>
+    <description>O caso de uso: portas de entrada e saída, DTOs e o serviço que orquestra a geração.</description>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-domain</artifactId>
+        </dependency>
+
+        <!-- O serviço carrega os plugins de AoFinalizarGeracao ao terminar. -->
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-plugin</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jmolecules</groupId>
+            <artifactId>jmolecules-ddd</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.inject</groupId>
+            <artifactId>jakarta.inject-api</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

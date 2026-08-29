@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>br.com.unipds</groupId>
+        <artifactId>cotuba-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>cotuba-domain</artifactId>
+
+    <name>Cotuba :: Domain</name>
+    <description>O domínio: o Ebook, os capítulos e os value objects que o descrevem.</description>
+
+    <dependencies>
+
+        <!-- As anotações de DDD marcam o agregado e os value objects. -->
+        <dependency>
+            <groupId>org.jmolecules</groupId>
+            <artifactId>jmolecules-ddd</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

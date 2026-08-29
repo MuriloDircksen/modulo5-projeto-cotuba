@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A distribuição modular do Cotuba.
+
+  Ao contrário do fat jar, aqui nada é fundido: cada jar continua sendo um módulo
+  nomeado, com o seu module-info.class intacto. É por isso que o assembly preserva
+  a modularização e o shade não — a diferença não é o plugin, é fundir ou não fundir.
+-->
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 http://maven.apache.org/xsd/assembly-2.2.0.xsd">
+
+    <id>dist</id>
+
+    <formats>
+        <format>zip</format>
+    </formats>
+
+    <includeBaseDirectory>true</includeBaseDirectory>
+
+    <fileSets>
+
+        <!-- Os jars modularizáveis, já separados pelo maven-dependency-plugin. -->
+        <fileSet>
+            <directory>${project.build.directory}/modules</directory>
+            <outputDirectory>modules</outputDirectory>
+        </fileSet>
+
+        <!-- O Weld e o que ele arrasta: não viram módulo, ficam no classpath. -->
+        <fileSet>
+            <directory>${project.build.directory}/classpath</directory>
+            <outputDirectory>classpath</outputDirectory>
+        </fileSet>
+
+        <!-- A pasta onde o usuário larga os jars de plugin. -->
+        <fileSet>
+            <directory>${project.basedir}/src/main/assembly/plugins</directory>
+            <outputDirectory>plugins</outputDirectory>
+        </fileSet>
+
+    </fileSets>
+
+    <files>
+
+        <!-- O jar modular do próprio CLI, não o fat jar. -->
+        <file>
+            <source>${project.build.directory}/${project.build.finalName}.jar</source>
+            <outputDirectory>modules</outputDirectory>
+        </file>
+
+        <file>
+            <source>${project.basedir}/src/main/assembly/cotuba.args</source>
+            <outputDirectory>.</outputDirectory>
+        </file>
+
+        <file>
+            <source>${project.basedir}/src/main/assembly/cotuba.sh</source>
+            <outputDirectory>.</outputDirectory>
+            <fileMode>0755</fileMode>
+        </file>
+
+        <file>
+            <source>${project.basedir}/src/main/assembly/cotuba.cmd</source>
+            <outputDirectory>.</outputDirectory>
+        </file>
+
+    </files>
+
+</assembly>

@@ -1,0 +1,27 @@
+# Argumentos da JVM para rodar o Cotuba no module-path.
+#
+# O --module-path e o -classpath ficam nos scripts de partida, e não aqui,
+# porque o separador de caminhos muda entre Windows (;) e Unix (:).
+
+# Todo jar que estiver no module-path entra como módulo raiz. É isso que faz
+# um plugin novo largado em plugins/ ser descoberto sem editar nada aqui —
+# ninguém faz requires de um plugin, então sem isso a JVM não o resolveria.
+--add-modules ALL-MODULE-PATH
+
+# O Weld não é modular. Ele gera proxies de escopo dentro dos nossos pacotes,
+# e essas classes precisam enxergar as classes dele, que vêm do classpath.
+--add-reads cotuba.domain=ALL-UNNAMED
+--add-reads cotuba.plugin=ALL-UNNAMED
+--add-reads cotuba.application=ALL-UNNAMED
+--add-reads cotuba.md=ALL-UNNAMED
+--add-reads cotuba.config=ALL-UNNAMED
+--add-reads cotuba.pdf=ALL-UNNAMED
+--add-reads cotuba.epub=ALL-UNNAMED
+--add-reads cotuba.html=ALL-UNNAMED
+--add-reads cotuba.cli=ALL-UNNAMED
+
+# Acentuação correta no console, na saída padrão e na de erro.
+-Dstdout.encoding=UTF-8
+-Dstderr.encoding=UTF-8
+
+--module cotuba.cli/br.com.unipds.cotuba.cli.Main

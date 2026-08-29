@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>br.com.unipds</groupId>
+        <artifactId>cotuba-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>cotuba-cli</artifactId>
+
+    <properties>
+        <artefatos.nao.modulares>weld-se-core,weld-core-impl,weld-environment-common,weld-lite-extension-translator,weld-api,weld-spi,jboss-classfilewriter,jboss-logging,jboss-logging-annotations,jboss-logging-processor,jdeparser,slf4j-api,slf4j-simple,kxml2,xmlpull</artefatos.nao.modulares>
+    </properties>
+
+    <name>Cotuba :: CLI</name>
+    <description>A aplicação executável: interpreta a linha de comando e monta o Cotuba com todos os adaptadores.</description>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-domain</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-application</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-md</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-config</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-pdf</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-epub</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>br.com.unipds</groupId>
+            <artifactId>cotuba-html</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>commons-cli</groupId>
+            <artifactId>commons-cli</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jboss.weld.se</groupId>
+            <artifactId>weld-se-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jmolecules.integrations</groupId>
+            <artifactId>jmolecules-archunit</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>
+                        --add-reads cotuba.domain=ALL-UNNAMED
+                        --add-reads cotuba.plugin=ALL-UNNAMED
+                        --add-reads cotuba.application=ALL-UNNAMED
+                        --add-reads cotuba.md=ALL-UNNAMED
+                        --add-reads cotuba.config=ALL-UNNAMED
+                        --add-reads cotuba.pdf=ALL-UNNAMED
+                        --add-reads cotuba.epub=ALL-UNNAMED
+                        --add-reads cotuba.html=ALL-UNNAMED
+                        --add-reads cotuba.cli=ALL-UNNAMED,kernel,epublib.core
+                    </argLine>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <createDependencyReducedPom>false</createDependencyReducedPom>
+                            <shadedArtifactAttached>true</shadedArtifactAttached>
+                            <shadedClassifierName>fat</shadedClassifierName>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>module-info.class</exclude>
+                                        <exclude>META-INF/versions/*/module-info.class</exclude>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <artifact>xmlpull:xmlpull</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/services/org.xmlpull.v1.XmlPullParserFactory</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                            <transformers>
+                                <transformer
+                                        implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>br.com.unipds.cotuba.cli.Main</mainClass>
+                                </transformer>
+                                <transformer
+                                        implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copia-para-module-path</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/modules</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <excludeArtifactIds>${artefatos.nao.modulares}</excludeArtifactIds>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>copia-para-classpath</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/classpath</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <includeArtifactIds>${artefatos.nao.modulares}</includeArtifactIds>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+
+            <!-- A distribuição modular. Declarado depois do dependency-plugin de propósito:
+                 os dois rodam na fase package, e o assembly empacota o que aquele separou. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>distribuicao-modular</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>src/main/assembly/dist.xml</descriptor>
+                            </descriptors>
+                            <appendAssemblyId>true</appendAssemblyId>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
